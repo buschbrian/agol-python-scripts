@@ -69,6 +69,10 @@ def main(argv=None):
     planning.add_argument("--drainage-area",type=float,default=1000)
     planning.add_argument("--contour-interval",type=float,default=2)
     planning.add_argument("--z-metres",action="store_true")
+    review=commands.add_parser("review-footprints",help="Copy tree candidates and flag points on or near building footprints")
+    review.add_argument("candidates");review.add_argument("footprints");review.add_argument("output_gdb")
+    review.add_argument("--distance",type=float,default=2,help="Review distance in metres")
+    review.add_argument("--name",default="trees_footprint_review")
     get=commands.add_parser("fetch",help="Download a LAZ tile manifest with resume and size/point checks; no ArcGIS needed")
     get.add_argument("manifest");get.add_argument("output")
     get.add_argument("--tiles",nargs="+",help="Only these tile names from the manifest")
@@ -147,6 +151,11 @@ def main(argv=None):
         result=delivery.index(args.folder,args.output,args.swaths,args.date_field,args.boundary,
                               args.tile_index,args.tile_field,args.label)
         print(f"{result['file_count']} tiles indexed to {result['feature_class']}; facts: {result['facts']}")
+    elif args.command=="review-footprints":
+        from . import qa
+        result=qa.flag_footprint_contact(args.candidates,args.footprints,args.output_gdb,
+                                         args.distance,args.name)
+        print(json.dumps(result,indent=2))
     else:
         with licensing.extensions("3D","Spatial"):
             if args.command=="prepare":
