@@ -1,6 +1,6 @@
 # Footprint validation — 2026-09-17
 
-**Acquisition correction (2026-09-22):** The 2024 capture and 0.5 m nominal-spacing statements below are retained as historical notes. Delivery metadata establishes acquisition on 7 October–5 November 2023 and nominal point spacing of 0.32 m. See [delivery provenance](../../DELIVERY_PROVENANCE.md).
+**Acquisition correction (2026-09-22):** The 2024 capture and 0.5 m nominal-spacing statements below are retained as historical notes. Delivery metadata establishes acquisition on 7 October–5 November 2023 and nominal point spacing of 0.32 m. See [the acquisition record](../../acquisitions/2023-salt-lake-valley/RECORD.md).
 
 
 Follows [ROOF_EDGES.md](ROOF_EDGES.md). The derived roof-support outlines have now been

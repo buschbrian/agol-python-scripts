@@ -12,9 +12,6 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
-from pyproj import Transformer
-import rasterio
-from rasterio.transform import from_bounds
 import requests
 
 PILOT_BBOX=(428100.0,4504100.0,428400.0,4504400.0)  # EPSG:6341
@@ -70,9 +67,21 @@ def capabilities(service):
 
 def request_bbox(srs):
     if srs=='EPSG:6341': return PILOT_BBOX
-    transform=Transformer.from_crs('EPSG:6341',srs,always_xy=True)
     west,south,east,north=PILOT_BBOX
-    xy=[transform.transform(x,y) for x,y in [(west,south),(east,south),(east,north),(west,north)]]
+    corners=[(west,south),(east,south),(east,north),(west,north)]
+    try:
+        from pyproj import Transformer
+    except ImportError:
+        import arcpy
+        source=arcpy.SpatialReference(6341);target=arcpy.SpatialReference(int(srs.split(':')[1]))
+        transforms=arcpy.ListTransformations(source,target)
+        xy=[]
+        for x,y in corners:
+            point=arcpy.PointGeometry(arcpy.Point(x,y),source).projectAs(target,transforms[0] if transforms else '')
+            xy.append((point.firstPoint.X,point.firstPoint.Y))
+    else:
+        transform=Transformer.from_crs('EPSG:6341',srs,always_xy=True)
+        xy=[transform.transform(x,y) for x,y in corners]
     return (min(x for x,y in xy),min(y for x,y in xy),max(x for x,y in xy),max(y for x,y in xy))
 
 def export(service,layer,date,out,width,height,rows):
@@ -95,10 +104,20 @@ def export(service,layer,date,out,width,height,rows):
         raise RuntimeError('GetMap image dimensions differ from the requested tile.')
     if out.exists(): raise FileExistsError(f'Output already exists: {out}')
     out.parent.mkdir(parents=True,exist_ok=True)
-    with rasterio.open(out,'w',driver='GTiff',width=width,height=height,count=3,
-                       dtype='uint8',crs=srs,transform=from_bounds(*bbox,width,height),
-                       compress='deflate',predictor=2,tiled=True) as dst:
-        for band in range(3): dst.write(array[:,:,band],band+1)
+    try:
+        import rasterio
+        from rasterio.transform import from_bounds
+    except ImportError:
+        import arcpy
+        raster=arcpy.NumPyArrayToRaster(array.transpose(2,0,1),arcpy.Point(bbox[0],bbox[1]),
+                                      (bbox[2]-bbox[0])/width,(bbox[3]-bbox[1])/height)
+        raster.save(str(out))
+        arcpy.management.DefineProjection(str(out),arcpy.SpatialReference(int(srs.split(':')[1])))
+    else:
+        with rasterio.open(out,'w',driver='GTiff',width=width,height=height,count=3,
+                           dtype='uint8',crs=srs,transform=from_bounds(*bbox,width,height),
+                           compress='deflate',predictor=2,tiled=True) as dst:
+            for band in range(3): dst.write(array[:,:,band],band+1)
     metadata={'source':'Nearmap Custom WMS','survey_layer':layer,'survey_date':date,
               'retrieval_note':'Image response from exact dated WMS layer; verify visible coverage and local photo date in Nearmap.',
               'srs':srs,'bbox':bbox,'width':width,'height':height,'output':str(out)}

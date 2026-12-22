@@ -173,5 +173,5 @@
     "trees_review": "U:\\agol-python-scripts\\canopy-toolbox\\scratch\\pilot_20260917\\roof_visible_run\\assembly_d1c43353\\inventory.gdb\\trees_review"
   },
   "roof_outlines": "U:\\agol-python-scripts\\canopy-toolbox\\scratch\\pilot_20260917\\roof_edge_preparation\\roof_review.gdb\\roof_outlines",
-  "acquisition_correction": "Delivery metadata supersedes the earlier user-reported 2024 and 0.5 m values; see DELIVERY_PROVENANCE.md."
+  "acquisition_correction": "Delivery metadata supersedes the earlier user-reported 2024 and 0.5 m values; see acquisitions/2023-salt-lake-valley/RECORD.md."
 }
