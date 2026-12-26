@@ -25,6 +25,7 @@ A citywide run is worth proposing only if all of these hold:
 6. At least 99% of the reconstructed trees are closed, finite models.
 
 A ONE_TREE answer that loses more than half its returns to the mask counts as not whole, and a MERGED one as not split.
+(This sentence was added when the settings were locked, before the fresh answers were graded.)
 
 The October building cue (a quarter of the outline over a building) is reported but is not a rule here, because branches
 kept above roofs raise it by design.

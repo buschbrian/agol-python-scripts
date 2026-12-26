@@ -34,3 +34,6 @@ On 12TVL3404, the area held by models that look merged fell from 73% to 43%. Wha
 **Chosen after seeing these results:** height above ground is used only where the terrain under a segment rises 3 m or more, October's
 STEEP_GROUND cue. On the reviewed trees it scores 61 of 68 whole, 4 of 8 wide and 28 of 46 split, and it leaves level ground nearly as it was.
 Only 17 of the 114 reviewed trees stand on ground that steep, so this is weak evidence there.
+
+The outputs behind this page are not included here, and `calibrate2.py` does not have the 3 m rule, so these figures cannot be
+repeated from this folder alone.
