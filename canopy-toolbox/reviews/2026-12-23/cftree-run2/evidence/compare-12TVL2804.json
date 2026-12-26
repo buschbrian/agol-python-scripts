@@ -1,0 +1,86 @@
+{
+ "tile": "12TVL2804",
+ "october": {
+  "rejected": 1,
+  "points": 6918141,
+  "outline_ha": 27.65,
+  "treetops_5m_covered": 0.9394,
+  "labels": {
+   "TREE": 3094,
+   "SHRUB": 87,
+   "BRUSH": 20
+  },
+  "all": {
+   "models": 3201,
+   "over_building": 269,
+   "trunk_in_building": 85,
+   "merged_flag": 768,
+   "merged_share": 0.2399,
+   "wider_15m": 497,
+   "tops_0": 71,
+   "tops_1": 871,
+   "tops_2_5": 1626,
+   "tops_6_up": 633,
+   "median_height_m": 10.3,
+   "median_width_m": 8.7
+  },
+  "trees": {
+   "models": 3094,
+   "over_building": 260,
+   "trunk_in_building": 81,
+   "merged_flag": 753,
+   "merged_share": 0.2434,
+   "wider_15m": 496,
+   "tops_0": 68,
+   "tops_1": 817,
+   "tops_2_5": 1591,
+   "tops_6_up": 618,
+   "median_height_m": 10.5,
+   "median_width_m": 8.9
+  }
+ },
+ "second": {
+  "rejected": 0,
+  "points": 6621415,
+  "outline_ha": 24.41,
+  "treetops_5m_covered": 0.9088,
+  "labels": {
+   "TREE": 5906,
+   "SHRUB": 135,
+   "BRUSH": 13
+  },
+  "all": {
+   "models": 6054,
+   "over_building": 56,
+   "trunk_in_building": 14,
+   "merged_flag": 265,
+   "merged_share": 0.0438,
+   "wider_15m": 104,
+   "tops_0": 530,
+   "tops_1": 2779,
+   "tops_2_5": 2548,
+   "tops_6_up": 197,
+   "median_height_m": 10.6,
+   "median_width_m": 6.4
+  },
+  "trees": {
+   "models": 5906,
+   "over_building": 54,
+   "trunk_in_building": 12,
+   "merged_flag": 255,
+   "merged_share": 0.0432,
+   "wider_15m": 104,
+   "tops_0": 521,
+   "tops_1": 2700,
+   "tops_2_5": 2498,
+   "tops_6_up": 187,
+   "median_height_m": 10.8,
+   "median_width_m": 6.5
+  }
+ },
+ "rules": {
+  "roof_drop": 0.792,
+  "merged_share_drop": 0.817,
+  "closed_share": 1.0
+ }
+}
