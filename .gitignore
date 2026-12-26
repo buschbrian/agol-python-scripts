@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .pixi/
 .claude/
+
+# Local tree run outputs (large, generated)
+cftree-runs/
