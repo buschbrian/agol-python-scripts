@@ -1,0 +1,289 @@
+{
+ "outlines": {
+  "roof": 23389,
+  "covered, under leaves": 1045,
+  "unsettled": 225,
+  "ground shows through": 142,
+  "thin strip": 51,
+  "no data": 6
+ },
+ "decoys": {
+  "count": 9566,
+  "share": {
+   "42 m2 and up": {
+    "ground shows through": 0.928,
+    "unsettled": 0.045,
+    "no data": 0.015,
+    "covered, under leaves": 0.012,
+    "roof": 0.0
+   },
+   "under 42 m2": {
+    "ground shows through": 0.886,
+    "unsettled": 0.045,
+    "covered, under leaves": 0.039,
+    "no data": 0.022,
+    "roof": 0.007
+   }
+  }
+ },
+ "by_source": {
+  "COUNTY": {
+   "covered, under leaves": 231,
+   "ground shows through": 73,
+   "no data": 5,
+   "roof": 213,
+   "thin strip": 0,
+   "unsettled": 75
+  },
+  "COUNTY_PLUS_LIDAR": {
+   "covered, under leaves": 0,
+   "ground shows through": 0,
+   "no data": 0,
+   "roof": 9,
+   "thin strip": 0,
+   "unsettled": 0
+  },
+  "COUNTY_SHIFTED": {
+   "covered, under leaves": 1,
+   "ground shows through": 0,
+   "no data": 0,
+   "roof": 2,
+   "thin strip": 0,
+   "unsettled": 0
+  },
+  "LIDAR": {
+   "covered, under leaves": 767,
+   "ground shows through": 65,
+   "no data": 0,
+   "roof": 21703,
+   "thin strip": 50,
+   "unsettled": 140
+  },
+  "LIDAR_UNITS": {
+   "covered, under leaves": 46,
+   "ground shows through": 4,
+   "no data": 1,
+   "roof": 1462,
+   "thin strip": 1,
+   "unsettled": 10
+  }
+ },
+ "by_class": {
+  "COUNTY_ONLY": {
+   "covered, under leaves": 221,
+   "ground shows through": 73,
+   "no data": 5,
+   "roof": 114,
+   "thin strip": 0,
+   "unsettled": 71
+  },
+  "LIDAR_JOINS": {
+   "covered, under leaves": 46,
+   "ground shows through": 3,
+   "no data": 1,
+   "roof": 1145,
+   "thin strip": 1,
+   "unsettled": 9
+  },
+  "LIDAR_ONLY": {
+   "covered, under leaves": 125,
+   "ground shows through": 52,
+   "no data": 0,
+   "roof": 2587,
+   "thin strip": 35,
+   "unsettled": 96
+  },
+  "LIDAR_SPLITS": {
+   "covered, under leaves": 68,
+   "ground shows through": 11,
+   "no data": 0,
+   "roof": 271,
+   "thin strip": 15,
+   "unsettled": 12
+  },
+  "MATCH": {
+   "covered, under leaves": 571,
+   "ground shows through": 2,
+   "no data": 0,
+   "roof": 18262,
+   "thin strip": 0,
+   "unsettled": 30
+  },
+  "RESHAPED": {
+   "covered, under leaves": 10,
+   "ground shows through": 0,
+   "no data": 0,
+   "roof": 606,
+   "thin strip": 0,
+   "unsettled": 6
+  },
+  "TANGLE": {
+   "covered, under leaves": 4,
+   "ground shows through": 1,
+   "no data": 0,
+   "roof": 404,
+   "thin strip": 0,
+   "unsettled": 1
+  }
+ },
+ "by_type": {
+  "building": {
+   "covered, under leaves": 975,
+   "ground shows through": 110,
+   "no data": 6,
+   "roof": 22853,
+   "thin strip": 44,
+   "unsettled": 163
+  },
+  "shed": {
+   "covered, under leaves": 70,
+   "ground shows through": 32,
+   "no data": 0,
+   "roof": 536,
+   "thin strip": 7,
+   "unsettled": 62
+  }
+ },
+ "answered_by_brian": {
+  "ADD_TO_COUNTY": {
+   "covered, under leaves": 0,
+   "ground shows through": 0,
+   "roof": 9,
+   "thin strip": 0,
+   "unsettled": 0
+  },
+  "KEEP_COUNTY": {
+   "covered, under leaves": 16,
+   "ground shows through": 0,
+   "roof": 80,
+   "thin strip": 0,
+   "unsettled": 3
+  },
+  "KEEP_UNITS": {
+   "covered, under leaves": 0,
+   "ground shows through": 0,
+   "roof": 5,
+   "thin strip": 0,
+   "unsettled": 0
+  },
+  "LIDAR_RIGHT": {
+   "covered, under leaves": 0,
+   "ground shows through": 0,
+   "roof": 37,
+   "thin strip": 0,
+   "unsettled": 1
+  },
+  "NEEDS_EDIT": {
+   "covered, under leaves": 1,
+   "ground shows through": 0,
+   "roof": 19,
+   "thin strip": 1,
+   "unsettled": 0
+  },
+  "SHED": {
+   "covered, under leaves": 7,
+   "ground shows through": 0,
+   "roof": 21,
+   "thin strip": 0,
+   "unsettled": 0
+  },
+  "SHIFT_COUNTY": {
+   "covered, under leaves": 1,
+   "ground shows through": 0,
+   "roof": 2,
+   "thin strip": 0,
+   "unsettled": 0
+  },
+  "SPLIT_BUILDINGS": {
+   "covered, under leaves": 1,
+   "ground shows through": 0,
+   "roof": 82,
+   "thin strip": 0,
+   "unsettled": 1
+  },
+  "UNSURE": {
+   "covered, under leaves": 6,
+   "ground shows through": 1,
+   "roof": 13,
+   "thin strip": 2,
+   "unsettled": 1
+  }
+ },
+ "roof_outside": {
+  "beside an outline": {
+   "count": 192,
+   "m2": 22410
+  },
+  "bridge": {
+   "count": 22,
+   "m2": 7296
+  },
+  "hole in an outline": {
+   "count": 73,
+   "m2": 22847
+  },
+  "plants or trees": {
+   "count": 144,
+   "m2": 2448
+  },
+  "separate": {
+   "count": 359,
+   "m2": 6266
+  }
+ },
+ "fix_list": {
+  "ground shows through": {
+   "count": 142,
+   "m2": 9423
+  },
+  "lower level inside": {
+   "count": 11,
+   "m2": 5141
+  },
+  "no data": {
+   "count": 6,
+   "m2": 3611
+  },
+  "roof missing inside": {
+   "count": 260,
+   "m2": 29071
+  },
+  "surface beside": {
+   "count": 47,
+   "m2": 19770
+  },
+  "thin strip": {
+   "count": 51,
+   "m2": 1103
+  },
+  "unsettled": {
+   "count": 225,
+   "m2": 4601
+  }
+ },
+ "holes": {
+  "rings": 1612,
+  "unfilled": {
+   "lower level": {
+    "count": 11,
+    "outlines": 7,
+    "m2": 5141
+   },
+   "open ground": {
+    "count": 118,
+    "outlines": 100,
+    "m2": 4476
+   },
+   "roof": {
+    "count": 260,
+    "outlines": 133,
+    "m2": 29071
+   },
+   "unclear": {
+    "count": 137,
+    "outlines": 108,
+    "m2": 3792
+   }
+  }
+ }
+}

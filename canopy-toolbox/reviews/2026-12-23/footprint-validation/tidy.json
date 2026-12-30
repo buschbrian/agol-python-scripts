@@ -1,0 +1,87 @@
+{
+ "november": 24858,
+ "outlines": 24784,
+ "changed": 3235,
+ "retired": 75,
+ "area_before_m2": 5565020,
+ "area_after_m2": 5608498,
+ "overlap_before_m2": 0.07,
+ "overlap_after_m2": 0.25,
+ "steps": {
+  "fragment cut": {
+   "count": 657,
+   "outlines": 570,
+   "m2": 1447.3
+  },
+  "left, now separate blocks": {
+   "count": 47,
+   "outlines": 47,
+   "m2": 19164.9
+  },
+  "left, over 10 m2": {
+   "count": 14,
+   "outlines": 13,
+   "m2": 256.3
+  },
+  "left, roofed link": {
+   "count": 32,
+   "outlines": 31,
+   "m2": 64.7
+  },
+  "left, small outline decided by hand": {
+   "count": 5,
+   "outlines": 5,
+   "m2": 60.5
+  },
+  "left, stands lower than its neighbour": {
+   "count": 15,
+   "outlines": 15,
+   "m2": 217.8
+  },
+  "left, thin outline decided by hand": {
+   "count": 10,
+   "outlines": 10,
+   "m2": 107.8
+  },
+  "left, thin outline with no owner": {
+   "count": 5,
+   "outlines": 5,
+   "m2": 82.7
+  },
+  "piece added": {
+   "count": 39,
+   "outlines": 31,
+   "m2": 13687.9
+  },
+  "roofed hole filled": {
+   "count": 130,
+   "outlines": 130,
+   "m2": 27424.2
+  },
+  "rooftop unit joined": {
+   "count": 20,
+   "outlines": 20,
+   "m2": 375.3
+  },
+  "slit closed": {
+   "count": 1389,
+   "outlines": 1181,
+   "m2": 1894.3
+  },
+  "small outline joined": {
+   "count": 26,
+   "outlines": 26,
+   "m2": 329.2
+  },
+  "speck closed": {
+   "count": 959,
+   "outlines": 676,
+   "m2": 1082.1
+  },
+  "strip moved to neighbour": {
+   "count": 1002,
+   "outlines": 712,
+   "m2": 5854.1
+  }
+ }
+}
