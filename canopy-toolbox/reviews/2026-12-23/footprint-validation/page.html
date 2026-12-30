@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building outline review</title>
+<meta name="claude:search" content="A review tool for the second draft of the building outlines. It shows one spot at a time as a color picture and a height picture, with buttons to settle open cases, check added roof pieces and check a sample of the cleanup. Answers save as you go.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101716);--ink:light-dark(#14211f,#eef4f2);--soft:light-dark(#50615d,#a9bab5);--line:light-dark(#b8c5c1,#3a4a46);--main:light-dark(#0b5d52,#7fd6c6);--on:light-dark(#fff,#0b1f1b);--bad:light-dark(#990f3d,#ff9db5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:16px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:800}h2{margin:18px 0 2px;font-size:30px;line-height:1.1;font-weight:800;text-wrap:balance}
+p{margin:4px 0;max-width:70ch}#save{color:var(--soft)}#save.bad{color:var(--bad);font-weight:600}
+#track{height:10px;margin:10px 0;background:var(--line);border-radius:5px;overflow:hidden}#fill{height:100%;width:0;background:var(--main)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 16px;border:1.5px solid var(--main);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:var(--main);color:var(--on)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #d4006a;outline-offset:2px}
+h2:focus{outline:none}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}figure{margin:0}figcaption{font-weight:600;margin-bottom:4px}
+.pics img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#222;max-height:68vh}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.act .move{margin-left:auto;display:flex;gap:8px}
+label{display:block;font-weight:600}input{width:100%;max-width:560px;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+a{color:var(--main);display:inline-block;padding:10px 0}kbd{font:inherit;opacity:.65;margin-right:6px}
+@media(max-width:700px){.pics{grid-template-columns:minmax(0,1fr)}.pics img{max-height:none}h2{font-size:25px}kbd{display:none}.act button{flex:1 1 40%}.act .move{margin:0;width:100%}}
+</style></head><body>
+<main>
+<header><h1>Building outline review</h1><span id="save" role="status">Loading</span></header>
+<div id="track" aria-hidden="true"><div id="fill"></div></div>
+<nav id="tabs" aria-label="Sections"></nav>
+<section id="card" hidden>
+<h2 id="title" tabindex="-1"></h2><p id="ask"></p>
+<p id="wait" role="status"></p><div class="pics"><figure><figcaption id="capa"></figcaption><img id="a" alt=""></figure><figure><figcaption id="capb"></figcaption><img id="b" alt=""></figure></div>
+<div class="act"><div id="opts" class="act" role="group" aria-label="Your answer" style="margin:0"></div><div class="move"><button id="back">Back</button><button id="next">Next</button><button id="open">Next unanswered</button></div></div>
+<label for="note">Note, if you want one</label><input id="note" maxlength="500" autocomplete="off">
+<p><a id="map" target="_blank" rel="noreferrer">Open this spot in Google Maps</a></p>
+<p>Yellow lines are building outlines. Color comes from the 2023 LiDAR points. In the height picture, lighter is higher. Nothing in the city's building layer changes until these answers are used.</p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const G={repaired:['Repairs','The missing roof in the middle is now filled. Is that right?',['Looks right','Should stay open','Not sure'],'Repaired, showing height'],
+ possible:['Possible roof','The dashed pink line marks something roof-like outside every outline. What is it?',['Roof, add it','Parking deck or ramp','Not a building','Not sure'],'Now, showing height'],
+ missing:['No outline','The structure is in the middle of the picture. Should it get an outline?',['Add an outline','Leave it out','Not sure'],'Now, showing height'],
+ open:['Still open','',['Yes','No, leave it','Not sure'],'Second draft, showing height'],
+ added:['Pieces added','The piece you approved is added and drawn out to the roof edge. Does the outline follow the roof?',['Looks right','Too big','Too small','Not sure'],'Second draft, showing height'],
+ cleaned:['Cleanup sample','The dashed pink part was cleaned up as described above. Is the outline right now?',['Looks right','Put it back','Not sure'],'Second draft, showing height']};
+let items=[],at=0,db=null,ready=false,saved={},pending=new Map(),busy=new Set(),failed=false,shown='';
+const packs={};
+function pack(i){const n=Math.floor(i/8);return packs[n]??=fetch(`pack-${n}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{delete packs[n];throw e})}
+async function pics(d){
+ $('a').removeAttribute('src');$('b').removeAttribute('src');$('wait').textContent='Loading pictures';
+ try{const p=await pack(items.indexOf(d));if(shown!==d.id)return;for(const s of'ab')$(s).src='data:image/jpeg;base64,'+p[d.id+'-'+s];$('wait').textContent=''}
+ catch{if(shown===d.id)$('wait').textContent='The pictures did not load. Check the connection and reload the page.'}
+}
+const row=id=>pending.get(id)||saved[id]||{};
+const done=d=>!!row(d.id).answer;
+function status(){
+ const n=items.filter(done).length,s=$('save');$('fill').style.width=items.length?100*n/items.length+'%':0;
+ s.className=failed||(ready&&!db)?'bad':'';
+ s.textContent=!ready?'Loading your answers':!db?'Answers cannot be saved here. Sign in to Claude and reload.':failed?`${n} of ${items.length} answered. Some are not saved; retrying.`:pending.size?`${n} of ${items.length} answered. Saving`:`${n} of ${items.length} answered. All saved`;
+ [...$('tabs').children].forEach((b,i)=>{const k=Object.keys(G)[i],r=items.filter(d=>d.kind===k);b.textContent=`${G[k][0]} ${r.filter(done).length}/${r.length}`;b.setAttribute('aria-pressed',items[at]?.kind===k)});
+}
+function show(focus){
+ const d=items[at],g=G[d.kind],r=row(d.id);
+ if(shown!==d.id){shown=d.id;$('title').textContent=d.title;$('ask').textContent=d.ask||g[1];$('capa').textContent=g[3].startsWith('Second')?'November, in color':'Now, in color';$('capb').textContent=g[3];
+  pics(d);$('a').alt=`${d.title}, color`;$('b').alt=`${d.title}, height`;
+  $('map').href=`https://www.google.com/maps/@${d.lat},${d.lon},80m/data=!3m1!1e3`;$('note').value=r.note||'';
+  if(items[at+1])pack(at+1).catch(()=>{});
+  $('opts').replaceChildren(...g[2].map((o,i)=>{const b=document.createElement('button'),k=document.createElement('kbd');k.textContent=i+1;b.append(k,o);b.onclick=()=>pick(o);return b}));
+  if(focus)$('title').focus({preventScroll:true});
+ }
+ [...$('opts').children].forEach((b,i)=>{b.disabled=!db||!ready;b.setAttribute('aria-pressed',r.answer===g[2][i])});$('note').disabled=!db||!ready;
+ if(document.activeElement!==$('note')&&!pending.has(d.id))$('note').value=r.note||'';
+ $('back').disabled=!at;$('next').disabled=at===items.length-1;$('open').disabled=items.every(done);status();
+}
+function go(i){keepNote();at=Math.max(0,Math.min(items.length-1,i));show(true)}
+function open(){for(let k=1;k<=items.length;k++){const i=(at+k)%items.length;if(!done(items[i]))return go(i)}show()}
+function put(id,change){pending.set(id,{answer:'',note:'',...row(id),...change,at:new Date().toISOString()});send(id);status()}
+async function send(id){
+ if(busy.has(id)||!db)return;busy.add(id);
+ try{while(pending.has(id)){const v=pending.get(id);await db.doc('answers/'+id).set(v);saved[id]=v;if(pending.get(id)===v)pending.delete(id)}failed=false}
+ catch{failed=true;setTimeout(()=>send(id),5000)}
+ busy.delete(id);status();
+}
+function keepNote(){const d=items[at];if(d&&db&&$('note').value!==(row(d.id).note||''))put(d.id,{note:$('note').value})}
+function pick(o){const d=items[at],fresh=!done(d);put(d.id,{answer:o,note:$('note').value});show();if(fresh)setTimeout(()=>{if(items[at]===d)open()},250)}
+$('back').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);$('open').onclick=open;$('note').onchange=keepNote;
+addEventListener('keydown',e=>{if(e.target===$('note')||e.metaKey||e.ctrlKey||e.altKey||!items.length)return;
+ if(e.key==='ArrowRight')go(at+1);else if(e.key==='ArrowLeft')go(at-1);else if(/^[1-4]$/.test(e.key)&&!e.repeat)$('opts').children[e.key-1]?.click()});
+async function start(was){
+ try{items=await(await fetch('items.json')).json()}catch{$('save').className='bad';$('save').textContent='The list did not load. Reload the page.';return}
+ for(const k in G){if(!items.some(d=>d.kind===k)){delete G[k];continue}const b=document.createElement('button');b.id='tab-'+k;b.onclick=()=>go(items.findIndex(d=>d.kind===k));$('tabs').append(b)}
+ at=Math.max(0,items.findIndex(d=>d.id===was?.id));$('card').hidden=false;show();
+ if(was?.id&&was.note!=null)$('note').value=was.note;
+ try{db=await window.claude?.use('db')||null}catch{db=null}
+ if(!db){ready=true;show();return}
+ let first=true;const slow=setTimeout(()=>{if(first){$('save').className='bad';$('save').textContent='Still loading your saved answers'}},10000);
+ db.collection('answers').limit(200).onSnapshot(q=>{
+  clearTimeout(slow);for(const s of q.docs)saved[s.id]=s.data();ready=true;
+  if(first&&!q.metadata?.fromCache){first=false;if(!was?.id&&done(items[at]))open()}show();
+ },()=>{clearTimeout(slow);db=null;ready=true;show()});
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({id:items[at]?.id,note:$('note').value}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>
